@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -46,15 +47,32 @@ a{text-decoration:none;color:inherit}
 </style>
 </head>
 <body>
+
 <main class="page" id="app"><div class="loading">Chargement…</div></main>
-<div class="modal-backdrop" id="saveModal" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="saveTitle"><h2 id="saveTitle">Enregistrer cette carte</h2><p>Gardez cette carte à portée de main pour la retrouver facilement.</p><div class="steps"><div class="step"><strong>iPhone :</strong> Partager → Ajouter à l’écran d’accueil.</div><div class="step"><strong>Android :</strong> Menu ⋮ → Ajouter à l’écran d’accueil.</div><div class="step"><strong>Ordinateur :</strong> Ctrl + D sur Windows / ⌘ + D sur Mac.</div></div><button class="close" id="closeModal">Fermer</button></div></div>
+
+<div class="modal-backdrop" id="saveModal" aria-hidden="true">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="saveTitle">
+<h2 id="saveTitle">Enregistrer cette carte</h2>
+<p>Gardez cette carte à portée de main pour la retrouver facilement.</p>
+<div class="steps">
+<div class="step"><strong>iPhone :</strong> Partager → Ajouter à l’écran d’accueil.</div>
+<div class="step"><strong>Android :</strong> Menu ⋮ → Ajouter à l’écran d’accueil.</div>
+<div class="step"><strong>Ordinateur :</strong> Ctrl + D sur Windows / ⌘ + D sur Mac.</div>
+</div>
+<button class="close" id="closeModal">Fermer</button>
+</div>
+</div>
+
 <script>
-// Brand logos are served as SVGs from the pinned Simple Icons v16 CDN; UI remains fully local except these logo assets.
+// Brand logos are served as SVGs from Simple Icons v16 CDN.
 const API_URL='https://x8ki-letl-twmt.n7.xano.io/api:card/get_card';
 const slug=(new URLSearchParams(location.search).get('slug')||'TC0001').trim();
+
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cleanUrl=v=>{if(!v)return '';v=String(v).trim();return v;};
+
 const brand=(slug,alt)=>`<img class="brand-logo" src="https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/${slug}.svg" alt="${alt}" loading="lazy">`;
+
 const svg={
 arrow:`<svg viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></svg>`,
 star:`<svg viewBox="0 0 24 24"><path d="M12 3.1l2.72 5.52 6.09.89-4.41 4.3 1.04 6.07L12 17.02l-5.44 2.86 1.04-6.07-4.41-4.3 6.09-.89L12 3.1z" fill="currentColor" stroke="none"/></svg>`,
@@ -62,6 +80,7 @@ menu:`<svg viewBox="0 0 24 24"><path d="M7 3v7M5 3v4a2 2 0 0 0 4 0V3M7 10v11M17 
 calendar:`<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 3.5v4M17 3.5v4M3.5 9.5h17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`,
 booking:brand('bookingdotcom','Booking.com'),
 instagram:brand('instagram','Instagram'),
+snapchat:brand('snapchat','Snapchat'),
 whatsapp:brand('whatsapp','WhatsApp'),
 tiktok:brand('tiktok','TikTok'),
 facebook:brand('facebook','Facebook'),
@@ -75,21 +94,92 @@ quote:`<svg viewBox="0 0 24 24"><path d="M6 4h12v16H6z" fill="none" stroke="curr
 gallery:`<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="9" r="1.4" fill="currentColor"/><path d="m6 17 4-4 2.5 2.5 2-2 3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
 email:`<svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4.5 7 7.5 5.5L19.5 7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>`
 };
+
 const defs=[
-['menu_url','Voir notre menu','menu','#fff1df'],['appointment_url','Prendre rendez-vous','calendar','#eee8fb'],['google_url','Laissez-nous un avis sur Google','google','#fff1df'],['tripadvisor_url','Découvrez nos avis TripAdvisor','tripadvisor','#e4f5ea'],['instagram_url','Suivez-nous sur Instagram','instagram','#f5e2e8'],['whatsapp_url','Contactez-nous sur WhatsApp','whatsapp','#e0f2e6'],['tiktok_url','Suivez-nous sur TikTok','tiktok','#eeeeee'],['facebook_url','Retrouvez-nous sur Facebook','facebook','#e1ecfa'],['booking_url','Réservez via Booking','booking','#e5efff'],['website_url','Visitez notre site','website','#e8edf1'],['order_url','Commander','cart','#fff1df'],['delivery_url','Livraison','cart','#e4f5ea'],['services_url','Nos services','website','#eee8fb'],['price_list_url','Voir nos tarifs','website','#f2eadf'],['quote_url','Demander un devis','quote','#e4f5ea'],['gallery_url','Voir notre galerie','gallery','#f5e2e8'],['google_maps_url','Nous trouver','map','#e1ecfa'],['email','Nous contacter par email','email','#eee8fb']
+['menu_url','Voir notre menu','menu','#fff1df'],
+['appointment_url','Prendre rendez-vous','calendar','#eee8fb'],
+['google_url','Laissez-nous un avis sur Google','google','#fff1df'],
+['tripadvisor_url','Découvrez nos avis TripAdvisor','tripadvisor','#e4f5ea'],
+['instagram_url','Suivez-nous sur Instagram','instagram','#f5e2e8'],
+['snapchat_url','Suivez-nous sur Snapchat','snapchat','#fff5cc'],
+['whatsapp_url','Contactez-nous sur WhatsApp','whatsapp','#e0f2e6'],
+['tiktok_url','Suivez-nous sur TikTok','tiktok','#eeeeee'],
+['facebook_url','Retrouvez-nous sur Facebook','facebook','#e1ecfa'],
+['booking_url','Réservez via Booking','booking','#e5efff'],
+['website_url','Visitez notre site','website','#e8edf1'],
+['order_url','Commander','cart','#fff1df'],
+['delivery_url','Livraison','cart','#e4f5ea'],
+['services_url','Nos services','website','#eee8fb'],
+['price_list_url','Voir nos tarifs','website','#f2eadf'],
+['quote_url','Demander un devis','quote','#e4f5ea'],
+['gallery_url','Voir notre galerie','gallery','#f5e2e8'],
+['google_maps_url','Nous trouver','map','#e1ecfa'],
+['email','Nous contacter par email','email','#eee8fb']
 ];
-function action(field,label,icon,bg,card){let url=cleanUrl(card[field]);if(!url)return '';if(field==='email')url='mailto:'+url;return `<a class="action" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span class="icon-circle" style="background:${bg}">${svg[icon]}</span><span class="action-text">${label}</span><span class="arrow">${svg.arrow}</span></a>`}
-function render(card){
- const name=card.client_name||'Votre entreprise'; const logo=cleanUrl(card.logo_url); const address=card.address||''; const phone=card.phone||''; const website=card.website_url||''; const description=card.description||''; const category=card.category||''; const hours=card.opening_hours||'';
- document.title=`${name} — Tap’Carte`;
- let html=`<section class="profile"><div class="logo-wrap">${logo?`<img src="${esc(logo)}" alt="Logo ${esc(name)}" onerror="this.style.display='none';document.getElementById('fallback').style.display='block'">`:''}<div id="fallback" class="logo-fallback" style="display:${logo?'none':'block'}">${esc(name.slice(0,2).toUpperCase())}</div></div><h1 class="name">${esc(name)}</h1>${category?`<div class="category">${esc(category)}</div>`:''}<div class="info">${address?`<a class="info-item" href="${esc(card.google_maps_url||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address))}" target="_blank" rel="noopener">${svg.map}<span>${esc(address)}</span></a>`:''}${address&&phone?'<span class="info-dot">•</span>':''}${phone?`<a class="info-item" href="tel:${esc(phone.replace(/[^+\d]/g,''))}">${svg.phone}<span>${esc(phone)}</span></a>`:''}${website?`<a class="info-item" href="${esc(website)}" target="_blank" rel="noopener">${svg.website}<span>Site web</span></a>`:''}</div>${description?`<p class="description">${esc(description)}</p>`:''}${hours?`<div class="hours">${esc(hours)}</div>`:''}</section><section class="actions">`;
- html+=defs.map(d=>action(...d,card)).join('');
- html+=`<button class="action save" id="saveButton" type="button"><span class="icon-circle">${svg.star}</span><span class="action-text">Enregistrer cette carte</span><span class="arrow">${svg.arrow}</span></button></section><div class="footer">NFC by Tap’Carte</div>`;
- document.getElementById('app').innerHTML=html;
- document.getElementById('saveButton').onclick=()=>{saveModal.classList.add('open');saveModal.setAttribute('aria-hidden','false')};
+
+function action(field,label,icon,bg,card){
+let url=cleanUrl(card[field]);
+if(!url)return '';
+if(field==='email')url='mailto:'+url;
+return `<a class="action" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span class="icon-circle" style="background:${bg}">${svg[icon]}</span><span class="action-text">${label}</span><span class="arrow">${svg.arrow}</span></a>`;
 }
-async function load(){try{const r=await fetch(`${API_URL}?slug=${encodeURIComponent(slug)}`,{headers:{Accept:'application/json'}});if(!r.ok)throw new Error('API '+r.status);const raw=await r.json();const card=Array.isArray(raw)?raw[0]:raw;if(!card)throw new Error('Carte introuvable');render(card)}catch(e){document.getElementById('app').innerHTML='<div class="error"><strong>Carte introuvable</strong><span>Vérifiez le lien ou le QR code.</span></div>';console.error(e)}}
-const saveModal=document.getElementById('saveModal'); document.getElementById('closeModal').onclick=()=>{saveModal.classList.remove('open');saveModal.setAttribute('aria-hidden','true')}; saveModal.onclick=e=>{if(e.target===saveModal)document.getElementById('closeModal').click()}; document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('closeModal').click()}); load();
+
+function render(card){
+const name=card.client_name||'Votre entreprise';
+const logo=cleanUrl(card.logo_url);
+const address=card.address||'';
+const phone=card.phone||'';
+const website=card.website_url||'';
+const description=card.description||'';
+const category=card.category||'';
+const hours=card.opening_hours||'';
+
+document.title=`${name} — Tap’Carte`;
+
+let html=`<section class="profile"><div class="logo-wrap">${logo?`<img src="${esc(logo)}" alt="Logo ${esc(name)}" onerror="this.style.display='none';document.getElementById('fallback').style.display='block'">`:''}<div id="fallback" class="logo-fallback" style="display:${logo?'none':'block'}">${esc(name.slice(0,2).toUpperCase())}</div></div><h1 class="name">${esc(name)}</h1>${category?`<div class="category">${esc(category)}</div>`:''}<div class="info">${address?`<a class="info-item" href="${esc(card.google_maps_url||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address))}" target="_blank" rel="noopener">${svg.map}<span>${esc(address)}</span></a>`:''}${address&&phone?'<span class="info-dot">•</span>':''}${phone?`<a class="info-item" href="tel:${esc(phone.replace(/[^+\d]/g,''))}">${svg.phone}<span>${esc(phone)}</span></a>`:''}${website?`<a class="info-item" href="${esc(website)}" target="_blank" rel="noopener">${svg.website}<span>Site web</span></a>`:''}</div>${description?`<p class="description">${esc(description)}</p>`:''}${hours?`<div class="hours">${esc(hours)}</div>`:''}</section><section class="actions">`;
+
+html+=defs.map(d=>action(...d,card)).join('');
+
+html+=`<button class="action save" id="saveButton" type="button"><span class="icon-circle">${svg.star}</span><span class="action-text">Enregistrer cette carte</span><span class="arrow">${svg.arrow}</span></button></section><div class="footer">NFC by Tap’Carte</div>`;
+
+document.getElementById('app').innerHTML=html;
+
+document.getElementById('saveButton').onclick=()=>{
+saveModal.classList.add('open');
+saveModal.setAttribute('aria-hidden','false');
+};
+}
+
+async function load(){
+try{
+const r=await fetch(`${API_URL}?slug=${encodeURIComponent(slug)}`,{headers:{Accept:'application/json'}});
+if(!r.ok)throw new Error('API '+r.status);
+const raw=await r.json();
+const card=Array.isArray(raw)?raw[0]:raw;
+if(!card)throw new Error('Carte introuvable');
+render(card);
+}catch(e){
+document.getElementById('app').innerHTML='<div class="error"><strong>Carte introuvable</strong><span>Vérifiez le lien ou le QR code.</span></div>';
+console.error(e);
+}
+}
+
+const saveModal=document.getElementById('saveModal');
+
+document.getElementById('closeModal').onclick=()=>{
+saveModal.classList.remove('open');
+saveModal.setAttribute('aria-hidden','true');
+};
+
+saveModal.onclick=e=>{
+if(e.target===saveModal)document.getElementById('closeModal').click();
+};
+
+document.addEventListener('keydown',e=>{
+if(e.key==='Escape')document.getElementById('closeModal').click();
+});
+
+load();
 </script>
 </body>
 </html>
